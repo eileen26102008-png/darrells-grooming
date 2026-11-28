@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Darrell’s Grooming — Dari Gembel Jadi Model</title>
+    <meta name="description"
+        content="Grooming, pet hotel, day care, dan klinik anjing di Cengkareng, Jakarta Barat. Dari Gembel Jadi Model.">
+    <link rel="icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { cream: "#FBF5E5", brown: "#6B5344", orange: "#EFA664" }, fontFamily: { display: ["Fredoka", "sans-serif"], body: ["Nunito", "sans-serif"] } } } }
+    </script>
+    <style>
+        body {
+            font-family: Nunito, sans-serif;
+            color: #6B5344;
+            background: #FBF5E5
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-display {
+            font-family: Fredoka, sans-serif
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity .7s ease-out, transform .7s ease-out
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .card {
+            background: #fff;
+            border: 2px dashed rgba(107, 83, 68, .35);
+            border-radius: 1.5rem;
+            transition: transform .3s, box-shadow .3s
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px -12px rgba(107, 83, 68, .35)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            font-family: Fredoka, sans-serif;
+            font-weight: 600;
+            border-radius: 9999px;
+            padding: .8rem 1.5rem;
+            transition: transform .2s, box-shadow .2s, background .2s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.03)
+        }
+
+        .btn-primary {
+            background: #EFA664;
+            color: #6B5344;
+            box-shadow: 0 6px 0 #c9823f
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 0 #c9823f
+        }
+
+        .btn-outline {
+            border: 2px solid #6B5344;
+            color: #6B5344
+        }
+
+        .btn-outline:hover {
+            background: #6B5344;
+            color: #fff
+        }
+
+        .float {
+            animation: float 5s ease-in-out infinite
+        }
+
+        .float2 {
+            animation: float 6.5s ease-in-out infinite reverse
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-4deg)
+            }
+
+            50% {
+                transform: translateY(-14px) rotate(4deg)
+            }
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 166, 100, .7)
+            }
+
+            100% {
+                box-shadow: 0 0 0 18px rgba(239, 166, 100, 0)
+            }
+        }
+
+        .wa-float {
+            animation: pulse-ring 2s infinite
+        }
+
+        .pawbg {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%236B5344' fill-opacity='.07' transform='rotate(-20 60 60)'%3E%3Cellipse cx='60' cy='72' rx='14' ry='11'/%3E%3Ccircle cx='42' cy='55' r='6'/%3E%3Ccircle cx='54' cy='45' r='6'/%3E%3Ccircle cx='68' cy='45' r='6'/%3E%3Ccircle cx='80' cy='55' r='6'/%3E%3C/g%3E%3C/svg%3E")
+        }
+
+        .tab-on {
+            background: #6B5344;
+            color: #fff
+        }
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block;
+            animation: pg .5s ease-out
+        }
+
+        @keyframes pg {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        #menu a.active,
+        #mmenu a.active {
+            color: #EFA664
+        }
+
+        #menu a:not(.btn).active {
+            border-bottom: 3px solid #EFA664
+        }
+
+        /* Tombol WhatsApp disembunyikan di halaman Layanan & Harga */
+        body[data-page="layanan"] .wa-ui,
+        body[data-page="harga"] .wa-ui {
+            display: none !important
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+    <svg width="0" height="0" class="absolute">
+        <defs>
+            <symbol id="paw" viewBox="0 0 100 100">
+                <ellipse cx="50" cy="66" rx="20" ry="16" />
+                <ellipse cx="22" cy="42" rx="9" ry="12" />
+                <ellipse cx="40" cy="26" rx="9" ry="12" />
+                <ellipse cx="60" cy="26" rx="9" ry="12" />
+                <ellipse cx="78" cy="42" rx="9" ry="12" />
+            </symbol>
+            <symbol id="wave" viewBox="0 0 1440 60" preserveAspectRatio="none">
+                <path
+                    d="M0 30 Q 60 0 120 30 T 240 30 T 360 30 T 480 30 T 600 30 T 720 30 T 840 30 T 960 30 T 1080 30 T 1200 30 T 1320 30 T 1440 30 V60 H0Z" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- NAVBAR -->
+    <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#beranda" class="flex items-center gap-2">
+                <img src="logo.png" alt="Logo Darrell’s Grooming" class="h-11 w-11 object-contain"
+                    onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+                <span style="display:none" class="h-11 w-11 rounded-full bg-orange items-center justify-center"><svg
+                        class="w-6 h-6 fill-brown">
+                        <use href="#paw" />
+                    </svg></span>
+                <span class="font-display font-bold text-xl leading-none">Darrell’s<br><span
+                        class="text-sm font-semibold text-orange">Grooming</span></span>
+            </a>
+            <nav class="hidden md:flex items-center gap-6 font-semibold" id="menu">
+                <a href="#beranda" class="hover:text-orange transition">Beranda</a>
+                <a href="#layanan" class="hover:text-orange transition">Layanan</a>
+                <a href="#harga" class="hover:text-orange transition">Harga</a>
+                <a href="#klinik" class="hover:text-orange transition">Klinik</a>
+                <a href="#kontak" class="hover:text-orange transition">Kontak</a>
+            </nav>
+            <button id="burger" class="md:hidden p-2 rounded-lg border-2 border-brown" aria-label="Buka menu"
+                aria-expanded="false">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+        <div id="mmenu"
+            class="md:hidden hidden bg-white border-t-2 border-dashed border-brown/30 px-4 py-4 space-y-3 font-semibold">
+            <a href="#beranda" class="block">Beranda</a><a href="#layanan" class="block">Layanan</a>
+            <a href="#harga" class="block">Harga</a><a href="#klinik" class="block">Klinik</a><a href="#kontak"
+                class="block">Kontak</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- HALAMAN BERANDA (hero + profil perusahaan) -->
+        <div class="page" data-page="beranda">
+            <section class="relative pt-32 pb-24 pawbg overflow-hidden">
+                <svg class="absolute top-28 left-4 w-14 fill-orange/50 float hidden sm:block">
+                    <use href="#paw" />
+                </svg>
+                <svg class="absolute bottom-24 right-10 w-20 fill-brown/20 float2">
+                    <use href="#paw" />
+                </svg>
+                <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+                    <div class="reveal">
+                        <span
+                            class="inline-block bg-white border-2 border-dashed border-orange rounded-full px-4 py-1 text-sm font-bold mb-5">🐾
+                            Grooming • Pet Hotel • Day Care • Klinik</span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
+                            Dari Gembel Jadi
+                            <span class="relative inline-block text-orange">Model
+                                <svg viewBox="0 0 200 14" class="absolute -bottom-2 left-0 w-full" fill="none"
+                                    stroke="#6B5344" stroke-width="4" stroke-linecap="round">
+                                    <path d="M3 9 Q 25 1 50 8 T 100 8 T 150 8 T 197 6" />
+                                </svg>
+                            </span>
+                        </h1>
+                        <p class="mt-6 text-lg sm:text-xl font-semibold">Anjing Anda pulang bersih, wangi, dan sehat
+                            dalam satu kunjungan. Grooming profesional, penitipan nyaman, dan klinik dasar — ditangani
+                            penuh kasih di Jakarta Barat.</p>
+                        <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold">
+                            <li>✔ Groomer berpengalaman</li>
+                            <li>✔ Produk aman</li>
+                            <li>✔ Ada klinik</li>
+                        </ul>
+                    </div>
+                    <div class="reveal relative flex justify-center">
+                        <div
+                            class="relative w-72 h-72 sm:w-96 sm:h-96 bg-orange/30 rounded-[45%_55%_60%_40%/50%_40%_60%_50%] flex items-center justify-center">
+                            <div class="absolute inset-4 border-4 border-dashed border-brown/40 rounded-[inherit]">
+                            </div>
+                            <span class="text-[9rem] sm:text-[11rem] float">🐶</span>
+                            <span class="absolute top-4 right-6 text-4xl float2">🫧</span>
+                            <span class="absolute bottom-8 left-2 text-4xl float">✂️</span>
+                            <span class="absolute bottom-2 right-8 text-3xl float2">🦴</span>
+                            <span
+                                class="absolute top-10 left-0 bg-white rounded-2xl px-3 py-1 font-display font-semibold shadow rotate-[-6deg]">Wangi!
+                                ✨</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <svg class="w-full h-8 fill-white -mt-px" preserveAspectRatio="none">
+                <use href="#wave" />
+            </svg>
+
+            <!-- TENTANG -->
+            <section class="bg-white pb-20 pt-8">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center reveal">
+                        <p class="font-bold text-orange">Tentang Kami</p>
+                        <h2 class="text-3xl sm:text-4xl font-bold">Kami sayang hewan, sama seperti Anda</h2>
+                        <p class="mt-4 max-w-3xl mx-auto text-lg">Darrell’s Grooming lahir dari kecintaan pada hewan
+                            peliharaan dan keinginan memberi perawatan yang layak dengan harga transparan. Di satu
+                            tempat, anjing Anda bisa dimandikan, dipotong bulunya, dititipkan, hingga diperiksa
+                            kesehatan dasarnya.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-6 mt-12">
+                        <div class="card p-7 reveal bg-cream">
+                            <h3 class="text-2xl font-bold mb-2">🎯 Visi</h3>
+                            <p>Menjadi tempat perawatan hewan peliharaan terpercaya yang membuat setiap hewan tampil
+                                percaya diri, sehat, dan bahagia.</p>
+                        </div>
+                        <div class="card p-7 reveal bg-cream">
+                            <h3 class="text-2xl font-bold mb-2">🐾 Misi</h3>
+                            <ul class="space-y-1 list-disc pl-5">
+                                <li>Grooming berkualitas dengan harga transparan.</li>
+                                <li>Menjaga kesehatan dasar hewan lewat layanan klinik.</li>
+                                <li>Memperlakukan setiap hewan dengan sabar dan penuh kasih.</li>
+                                <li>Penitipan yang nyaman dan higienis.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <h3 class="text-2xl font-bold text-center mt-16 mb-8 reveal">Proses Kami: Dari Gembel Jadi Model
+                    </h3>
+                    <ol id="steps" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></ol>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+                        <div class="card p-5 text-center reveal">
+                            <div class="text-4xl">🧑‍🔬</div>
+                            <p class="font-bold mt-2">Groomer terlatih</p>
+                        </div>
+                        <div class="card p-5 text-center reveal">
+                            <div class="text-4xl">🧼</div>
+                            <p class="font-bold mt-2">Peralatan higienis</p>
+                        </div>
+                        <div class="card p-5 text-center reveal">
+                            <div class="text-4xl">🧴</div>
+                            <p class="font-bold mt-2">Produk aman untuk kulit</p>
+                        </div>
+                        <div class="card p-5 text-center reveal">
+                            <div class="text-4xl">🩺</div>
+                            <p class="font-bold mt-2">Klinik dasar di tempat</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALAMAN LAYANAN -->
+        <div class="page" data-page="layanan">
+            <section class="pt-32 pb-20 pawbg min-h-screen">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center reveal">
+                        <h2 class="text-3xl sm:text-4xl font-bold">Semua yang dibutuhkan si bulu</h2>
+                    </div>
+                    <div id="services" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALAMAN HARGA -->
+        <div class="page" data-page="harga">
+            <section class="bg-white pt-32 pb-20 min-h-screen">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center reveal">
+                        <h2 class="text-3xl sm:text-4xl font-bold">Transparan, tanpa biaya tersembunyi</h2>
+                        <div class="inline-flex mt-6 p-1 rounded-full border-2 border-brown" role="tablist">
+                            <button data-size="kecil"
+                                class="tab px-6 py-2 rounded-full font-display font-semibold tab-on">🐕 Anjing
+                                Kecil</button>
+                            <button data-size="besar"
+                                class="tab px-6 py-2 rounded-full font-display font-semibold">🐕‍🦺 Anjing
+                                Besar</button>
+                        </div>
+                    </div>
+                    <div id="pricing" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALAMAN KLINIK -->
+        <div class="page" data-page="klinik">
+            <section class="pt-32 pb-20 bg-brown text-white relative overflow-hidden min-h-screen">
+                <svg class="absolute -right-6 -top-6 w-40 fill-white/10">
+                    <use href="#paw" />
+                </svg>
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center reveal">
+                        <h2 class="text-3xl sm:text-4xl font-bold">Kesehatan dasar, ditangani dengan teliti</h2>
+                    </div>
+                    <div id="clinic" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-12"></div>
+                    <div class="text-center mt-10 reveal">
+                        <a href="#kontak" data-book="Konsultasi Klinik" class="btn btn-primary">🩺 Reservasi Layanan
+                            Klinik </a>
+                        <p class="text-sm mt-4 text-white/80">Layanan klinik untuk kesehatan dasar. Kasus darurat/berat
+                            dirujuk ke dokter hewan spesialis.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- HALAMAN KONTAK -->
+        <div class="page" data-page="kontak">
+            <section class="pt-32 pb-20 pawbg min-h-screen">
+                <div class="max-w-6xl mx-auto px-4">
+                    <div class="text-center reveal">
+                        <h2 class="text-3xl sm:text-4xl font-bold">Yuk, janjian dengan si bulu!</h2>
+                    </div>
+                    <div class="grid lg:grid-cols-2 gap-8 mt-12">
+                        <form id="form" class="card p-6 sm:p-8 reveal space-y-4" novalidate>
+                            <h3 class="text-2xl font-bold">📝 Reservasi Layanan Klinik</h3>
+                            <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+                            <label class="block font-bold">Nama<input required name="nama"
+                                    class="mt-1 w-full rounded-xl border-2 border-brown/30 bg-cream px-4 py-3 focus:outline-none focus:border-orange"
+                                    placeholder="Nama Anda"></label>
+                            <label class="block font-bold">No. WhatsApp<input required name="hp" inputmode="tel"
+                                    class="mt-1 w-full rounded-xl border-2 border-brown/30 bg-cream px-4 py-3 focus:outline-none focus:border-orange"
+                                    placeholder="08xxxxxxxxxx"></label>
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <label class="block font-bold">Ras/Ukuran Anjing<input required name="anjing"
+                                        class="mt-1 w-full rounded-xl border-2 border-brown/30 bg-cream px-4 py-3 focus:outline-none focus:border-orange"
+                                        placeholder="mis. Poodle / kecil"></label>
+                                <label class="block font-bold">Layanan<select name="layanan"
+                                        class="mt-1 w-full rounded-xl border-2 border-brown/30 bg-cream px-4 py-3 focus:outline-none focus:border-orange">
+                                        <option>Konsultasi Klinik</option>
+                                        <option>Vaksin</option>
+                                        <option>Steril</option>
+                                        <option>Obat Cacing</option>
+                                    </select></label>
+                            </div>
+                            <label class="block font-bold">Tanggal<input type="date" name="tgl"
+                                    class="mt-1 w-full rounded-xl border-2 border-brown/30 bg-cream px-4 py-3 focus:outline-none focus:border-orange"></label>
+                            <label class="block font-bold">Catatan<textarea name="pesan" rows="3"
+                                    class="mt-1 w-full rounded-xl border-2 border-brown/30 bg-cream px-4 py-3 focus:outline-none focus:border-orange"
+                                    placeholder="Ceritakan kondisi anjing Anda"></textarea></label>
+                            <p id="formmsg" class="font-bold text-sm min-h-[1.25rem]" role="status"></p>
+                            <button class="btn btn-primary w-full text-lg">Reservasi 🐾</button>
+                        </form>
+                        <div class="space-y-5 reveal">
+                            <div class="card overflow-hidden p-0">
+                                <iframe title="Lokasi Darrell’s Grooming" loading="lazy" allowfullscreen
+                                    referrerpolicy="no-referrer-when-downgrade" class="w-full h-72 border-0"
+                                    src="https://www.google.com/maps?q=Ruko+Maisonette+City+Garden+Blok+B1/16,+Cengkareng+Timur,+Jakarta+Barat+11730&output=embed"></iframe>
+                            </div>
+                            <div class="card p-6 space-y-2">
+                                <p class="font-bold">📍 Ruko Maisonette City Garden Blok B1/16, RT.7/RW.14, Cengkareng
+                                    Tim., Jakarta Barat, DKI Jakarta 11730</p>
+                                <p>🕘 Jam operasional: <span class="font-bold">Senin–Minggu, 09.00–20.00</span></p>
+                                <div class="flex flex-wrap gap-3 pt-2">
+                                    <a target="_blank" rel="noopener"
+                                        href="https://www.google.com/maps/search/?api=1&query=Ruko+Maisonette+City+Garden+Blok+B1/16+Cengkareng+Timur+Jakarta+Barat"
+                                        class="btn btn-outline !py-2">🗺️ Buka di Google Maps</a>
+                                    <a href="#" data-wa="Halo Darrell’s Grooming, saya ingin bertanya."
+                                        class="btn btn-primary !py-2">💬 WhatsApp</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-brown text-white pt-12 pb-8">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-8">
+            <div>
+                <p class="font-display text-2xl font-bold">Darrell’s Grooming</p>
+                <p class="text-orange font-display font-semibold">-Dari Gembel Jadi Model-</p>
+                <p class="mt-3 text-white/80 text-sm">Grooming, pet hotel, day care & klinik anjing di Jakarta Barat.
+                </p>
+            </div>
+            <div>
+                <p class="font-bold mb-2">Menu</p>
+                <ul class="space-y-1 text-white/80 text-sm">
+                    <li><a href="#beranda" class="hover:text-orange">Beranda</a></li>
+                    <li><a href="#layanan" class="hover:text-orange">Layanan</a></li>
+                    <li><a href="#harga" class="hover:text-orange">Harga</a></li>
+                    <li><a href="#klinik" class="hover:text-orange">Klinik</a></li>
+                </ul>
+            </div>
+            <div>
+                <p class="font-bold mb-2">Alamat</p>
+                <p class="text-white/80 text-sm">Ruko Maisonette City Garden Blok B1/16, Cengkareng Tim., Jakarta Barat
+                    11730</p>
+                <p class="text-white/80 text-sm">+62 8111934789</p>
+            </div>
+        </div>
+        <p class="text-center text-white/60 text-sm mt-10">© <span id="yr"></span> PT. Pavaro Mulia Sejahtera</p>
+    </footer>
+
+    <a href="#" data-wa="Halo Darrell’s Grooming, saya ingin bertanya layanan." aria-label="Chat WhatsApp"
+        class="wa-ui wa-float fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-orange flex items-center justify-center text-2xl shadow-lg hover:scale-110 transition">💬</a>
+
+    <script>
+        // ====== KONFIGURASI: nomor WhatsApp admin (format 62..., tanpa +) ======
+        const WA_NUMBER = "628111934789";
+        // =====================================================================
+        const rp = n => "Rp " + n.toLocaleString("id-ID");
+        const wa = t => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t)}`;
+
+        /* Proses (Beranda) */
+        const steps = [["🔍", "Konsultasi", "Cek kondisi bulu, kulit & kuku"], ["🛁", "Mandi", "Shampoo aman sesuai jenis bulu"], ["👂", "Telinga & Kuku", "Dibersihkan & dipotong rapi"], ["✂️", "Potong Bulu", "Styling untuk paket full"], ["📸", "Foto Model", "Finishing wangi & difoto"]];
+        document.getElementById("steps").innerHTML = steps.map((s, i) => `<li class="card p-5 text-center reveal" style="transition-delay:${i * 80}ms"><div class="mx-auto w-10 h-10 rounded-full bg-orange font-display font-bold flex items-center justify-center mb-2">${i + 1}</div><div class="text-3xl">${s[0]}</div><p class="font-display font-semibold text-lg">${s[1]}</p><p class="text-sm">${s[2]}</p></li>`).join("");
+
+        /* Layanan (tanpa tombol booking) */
+        const services = [
+            ["🛁", "Grooming", "Basic & full grooming untuk anjing kecil dan besar: mandi, telinga, kuku, hingga potong bulu."],
+            ["🪲", "Treatment", "Anti kutu dan anti jamur agar kulit & bulu kembali sehat dan nyaman."],
+            ["🏨", "Pet Hotel", "Penitipan menginap yang aman, bersih, dan nyaman saat Anda bepergian."],
+            ["☀️", "Day Care", "Titip harian selama Anda bekerja — si bulu tetap aktif dan terawasi."],
+            ["🩺", "Klinik Anjing", "Konsultasi, vaksin, steril, dan obat cacing untuk kesehatan dasar."]];
+        document.getElementById("services").innerHTML = services.map((s, i) => `<div class="card p-6 reveal" style="transition-delay:${i * 70}ms"><div class="w-14 h-14 rounded-2xl bg-orange/30 flex items-center justify-center text-3xl mb-3">${s[0]}</div><h3 class="text-xl font-bold">${s[1]}</h3><p class="mt-2">${s[2]}</p></div>`).join("");
+
+        /* Harga */
+        const P = { kecil: { b: 100000, f: 150000, h: 150000, d: 50000 }, besar: { b: 200000, f: 350000, h: 200000, d: 75000 } };
+        function pricing(sz) {
+            const p = P[sz];
+            const items = [
+                ["🛁", "Basic Grooming", "Mandi, bersihkan telinga, potong kuku", p.b, "", false],
+                ["✂️", "Full Grooming", "Mandi, bersihkan telinga, potong kuku, potong bulu", p.f, "", true],
+                ["🏨", "Pet Hotel", "Penitipan menginap", p.h, "/malam", false],
+                ["☀️", "Day Care", "Penitipan harian", p.d, "/hari", false],
+                ["🪲", "Treatment Anti Kutu", "Perawatan anti kutu (semua ukuran)", 75000, "", false],
+                ["🍄", "Treatment Anti Jamur", "Perawatan anti jamur (semua ukuran)", 75000, "", false]];
+            document.getElementById("pricing").innerHTML = items.map(i => `<div class="card p-6 relative ${i[5] ? '!border-orange !border-solid' : ''}">${i[5] ? '<span class="absolute -top-3 right-5 bg-orange font-display font-semibold text-sm px-3 py-1 rounded-full">⭐ Paling Populer</span>' : ''}<div class="text-3xl">${i[0]}</div><h3 class="text-xl font-bold mt-1">${i[1]}</h3><p class="text-sm opacity-80 min-h-[2.5rem]">${i[2]}</p><p class="font-display text-3xl font-bold mt-3">${rp(i[3])}<span class="text-base font-semibold">${i[4]}</span></p><a href="#kontak" data-book="${i[1]}" class="btn btn-primary w-full mt-4 !py-2">📝 Booking via Form</a></div>`).join("");
+        }
+        document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".tab").forEach(x => x.classList.remove("tab-on")); b.classList.add("tab-on"); pricing(b.dataset.size) }));
+
+        /* Klinik */
+        const clinic = [["💬", "Konsultasi", 75000], ["💉", "Vaksin", 150000], ["🩹", "Steril", 600000], ["💊", "Obat Cacing", 45000]];
+        document.getElementById("clinic").innerHTML = clinic.map((c, i) => `<div class="rounded-3xl bg-white text-brown p-6 text-center reveal hover:-translate-y-1.5 transition" style="transition-delay:${i * 70}ms"><div class="text-4xl">${c[0]}</div><h3 class="text-xl font-bold mt-2">${c[1]}</h3><p class="font-display text-2xl font-bold text-orange mt-1">${rp(c[2])}</p></div>`).join("");
+
+        /* Tombol WhatsApp */
+        document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener" });
+        pricing("kecil");
+
+        /* Form -> WhatsApp */
+        document.getElementById("form").addEventListener("submit", e => {
+            e.preventDefault(); const f = e.target, m = document.getElementById("formmsg");
+            if (f.website.value) return;
+            if (!f.nama.value.trim() || !/^[0-9+\-\s]{8,16}$/.test(f.hp.value.trim()) || !f.anjing.value.trim()) { m.textContent = "Mohon lengkapi nama, nomor WhatsApp yang valid, dan data anjing."; m.className = "font-bold text-sm text-red-700"; return }
+            const msg = `Halo Darrell’s Grooming, saya ${f.nama.value} (WA: ${f.hp.value}).\nAnjing: ${f.anjing.value}\nLayanan: ${f.layanan.value}\nTanggal: ${f.tgl.value || "-"}\nPesan: ${f.pesan.value || "-"}`;
+            window.open(wa(msg), "_blank"); m.textContent = "Terima kasih! Silakan lanjutkan di WhatsApp 🐾"; m.className = "font-bold text-sm text-green-700"; f.reset();
+        });
+
+        /* Navbar */
+        const nav = document.getElementById("nav"), mm = document.getElementById("mmenu"), bg = document.getElementById("burger");
+        const onScroll = () => { const s = scrollY > 20;["bg-white/95", "shadow-md", "backdrop-blur"].forEach(c => nav.classList.toggle(c, s)) };
+        addEventListener("scroll", onScroll); onScroll();
+        bg.addEventListener("click", () => { const o = mm.classList.toggle("hidden"); bg.setAttribute("aria-expanded", !o) });
+        mm.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mm.classList.add("hidden")));
+        document.getElementById("yr").textContent = new Date().getFullYear();
+
+        /* Animasi muncul saat scroll */
+        const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target) } }), { threshold: .12 });
+        const watch = () => document.querySelectorAll(".page.active .reveal:not(.show)").forEach(el => { io.unobserve(el); io.observe(el) });
+
+        /* Router halaman: klik menu -> hanya satu halaman yang tampil */
+        const pages = [...document.querySelectorAll(".page")];
+        const titles = { beranda: "Beranda", layanan: "Layanan", harga: "Harga & Paket", klinik: "Klinik Anjing", kontak: "Kontak" };
+        function route() {
+            let h = location.hash.replace("#", "");
+            if (!pages.some(p => p.dataset.page === h)) h = "beranda";
+            pages.forEach(p => p.classList.toggle("active", p.dataset.page === h));
+            document.body.dataset.page = h;
+            document.querySelectorAll("#menu a,#mmenu a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + h));
+            document.title = `${titles[h]} — Darrell’s Grooming`;
+            window.scrollTo({ top: 0, behavior: "instant" });
+            requestAnimationFrame(watch);
+        }
+        addEventListener("hashchange", route);
+        route();
+    </script>
+</body>
+
+</html>
